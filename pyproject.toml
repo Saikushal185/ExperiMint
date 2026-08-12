@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "experimint"
+version = "0.1.0"
+description = "Statistically rigorous A/B test design and analysis platform"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "scipy>=1.11",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "jinja2>=3.1",
+    "plotly>=5.20",
+]
+
+[project.optional-dependencies]
+full = ["textual>=0.60", "statsmodels>=0.14"]
+dev = ["pytest>=8.0", "statsmodels>=0.14", "ruff>=0.4"]
+
+[project.scripts]
+experimint = "experimint.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

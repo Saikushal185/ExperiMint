@@ -1,0 +1,38 @@
+# ExperiMint configuration.
+seed: 42
+
+design:
+  alpha: 0.05
+  power: 0.80
+  alternative: two-sided   # two-sided | larger | smaller
+  # proportion design inputs
+  baseline_rate: 0.10
+  mde_absolute: 0.02       # minimum detectable effect (absolute lift)
+  # mean design inputs
+  baseline_mean: 100.0
+  std: 20.0
+  mde_mean: 2.0
+
+analysis:
+  metric_type: proportion  # proportion | continuous
+  variant_column: variant
+  user_column: user_id
+  metric_column: converted
+  covariate_column: pre_metric   # used by CUPED (optional)
+  control_label: A
+  alpha: 0.05
+  correction: holm         # holm | bh | none
+  bayesian_samples: 200000
+  expected_allocation: null  # e.g. {A: 0.5, B: 0.5}; null => equal split
+
+sequential:
+  tau: 0.05                # mixture prior std for mSPRT (effect-size scale)
+  alpha: 0.05
+
+report:
+  output_dir: artifacts/reports
+  title: "ExperiMint — Experiment Analysis Report"
+
+data:
+  csv_path: null           # if null, a synthetic experiment is generated
+  synthetic_n: 4000
