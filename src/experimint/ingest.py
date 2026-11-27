@@ -39,6 +39,6 @@ def make_synthetic_experiment(
 
 
 def load_experiment(cfg: AppConfig) -> pd.DataFrame:
-    if cfg.data.csv_path is not None and Path(cfg.data.csv_path).exists():
+    if cfg.data.csv_path is not None:
         return pd.read_csv(cfg.data.csv_path)
     return make_synthetic_experiment(cfg.data.synthetic_n, cfg.seed)

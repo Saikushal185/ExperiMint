@@ -10,6 +10,7 @@ from experimint.report.render import build_report
 
 def test_analyze_and_report(tmp_path, monkeypatch):
     cfg = AppConfig()
+    cfg.report.title = 'Campaign <draft>'
     cfg.data.synthetic_n = 3000
     cfg.report.output_dir = tmp_path / "reports"
 
@@ -23,7 +24,9 @@ def test_analyze_and_report(tmp_path, monkeypatch):
     assert report.srm is not None
 
     out = build_report(report, cfg)
-    html = out.read_text()
+    html = out.read_text(encoding="utf8")
+    assert "Campaign &lt;draft&gt;" in html
+    assert "Campaign <draft>" not in html
     assert "Plotly" in html
     assert not re.search(r'<script\b[^>]*\bsrc\s*=\s*"https?://', html)
     assert "Frequentist vs Bayesian" in html

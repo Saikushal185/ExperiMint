@@ -47,7 +47,7 @@ def build_report(report: AnalysisReport, cfg: AppConfig) -> Path:
         })
 
     env = Environment(loader=FileSystemLoader(str(paths.TEMPLATES)),
-                      autoescape=select_autoescape(["html"]))
+                      autoescape=select_autoescape(["html", "j2"]))
     html = env.get_template("report.html.j2").render(
         title=cfg.report.title, report=report, rows=rows, figs=figs,
         srm=report.srm, cuped=report.cuped, decision=report.decision,

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email campaign economics</title>
+<style>
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; margin:0; background:#f7f8fa; color:#1a1f29; }
+  header { background:#0f172a; color:#fff; padding:26px 36px; }
+  header h1 { margin:0 0 6px; font-size:23px; }
+  main { max-width:1080px; margin:0 auto; padding:24px 20px 60px; }
+  section { overflow-x:auto; background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:20px 24px; margin:18px 0; }
+  h2 { font-size:18px; margin:0 0 14px; border-bottom:2px solid #2563eb; padding-bottom:6px; display:inline-block; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th,td { text-align:left; padding:7px 10px; border-bottom:1px solid #eef0f3; }
+  th { color:#6b7280; font-weight:600; text-transform:uppercase; font-size:11px; }
+  .verdict { font-size:16px; font-weight:700; padding:14px 18px; border-radius:8px; }
+  .ship { background:#dcfce7; color:#166534; }
+  .invalid { background:#fee2e2; color:#991b1b; }
+  .none { background:#f1f5f9; color:#475569; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .sig { color:#166534; font-weight:600; }
+  .nsig { color:#9ca3af; }
+  @media (max-width:760px){ .grid2{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<header>
+  <h1>Email campaign economics</h1>
+  <p>Hillstrom randomized email test · Two-week outcomes</p></header>
+<main><section aria-labelledby="decision"><h2 id="decision">Launch</h2>
+<p><strong>+0.495 percentage points</strong> in two-week conversion. The 95% confidence interval is +0.355 to +0.636 points.</p>
+<p>At $20 contribution per incremental conversion, break-even spend is <strong>$0.099 per targeted customer</strong>. Illustrative spend of $0.05 requires +0.250 percentage points.</p></section>
+<section><h2>Customers by assignment</h2><table><tr><th>Assigned group</th><th>Conversions / customers</th><th>Rate</th></tr>
+<tr><td>No email</td><td>122 / 21306</td><td>0.573%</td></tr>
+<tr><td>Either email</td><td>456 / 42694</td><td>1.068%</td></tr></table>
+<p>Relative lift +86.5%. Estimated 49.5 additional conversions per 10,000 targeted.</p>
+<p>Three-way allocation check (equal thirds), p = 0.904. Womens E-Mail 21387. Mens E-Mail 21307. No E-Mail 21306. </p></section>
+<section><h2>Maximum spend per targeted customer</h2><table><tr><th>Margin per conversion</th><th>Lower lift</th><th>Observed lift</th><th>Upper lift</th></tr>
+<tr><td>$10</td><td>$0.035</td><td>$0.050</td><td>$0.064</td></tr><tr><td>$20</td><td>$0.071</td><td>$0.099</td><td>$0.127</td></tr><tr><td>$50</td><td>$0.177</td><td>$0.248</td><td>$0.318</td></tr></table>
+<p>Total break-even spend equals the per-customer threshold times the number targeted. Include sending, creative and other incremental campaign costs.</p></section>
+<section><h2>Scope of the decision</h2><p>Random assignment among prior-year buyers supports a causal comparison of this two-creative mix over two weeks. Every assigned customer contributes once, including non-visitors. The release supplies no sampling weights, customer identifiers or campaign costs. Customer uniqueness cannot be independently audited. Validate margins, audience mix and creative costs before repeating the campaign.</p><a href="https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html">Read the original experiment description</a></section></main>
+</body>
+</html>

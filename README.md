@@ -1,3 +1,25 @@
+# Did the email campaign earn its cost?
+
+**Launch at $0.05 per targeted customer and $20 contribution per incremental conversion.** Across 64,000 randomized customers, either email increased conversion by **0.495 percentage points** (95% CI **0.355–0.636**). These costs are illustrative.
+
+**Acceptance test** Reproduce the two-week estimate and answer when the campaign loses money. At the point estimate with $20 margin, all-in incremental spend above **$0.0991 per targeted customer** loses money.
+
+![Campaign decision and sensitivity](reports/desktop.png)
+
+## Reproduce the campaign report
+
+Run from this repository with Python 3.12 in an active virtual environment:
+
+```sh
+pip install -e . -r requirements-dev.txt
+mkdir raw
+curl -L https://hillstorm1.s3.us-east-2.amazonaws.com/hillstorm_no_indices.csv.gz -o raw/hillstrom.csv.gz
+python -m experimint.cli campaign raw/hillstrom.csv.gz
+python -m pytest -q
+```
+
+Open [the generated technical report](artifacts/reports/campaign.html). Read the [one-page decision memo](reports/decision.md), [committed plan](ANALYSIS_PLAN.md), and [data provenance, review and interview notes](HANDOFF.md). The original synthetic example remains available below.
+
 # ExperiMint — Experimentation & A/B Testing Platform
 
 A statistically rigorous A/B test **design and analysis** platform: power and

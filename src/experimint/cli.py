@@ -91,6 +91,10 @@ def build_parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="command", required=True)
     sub.add_parser("design", help="Power / sample-size / MDE").set_defaults(func=cmd_design)
     sub.add_parser("analyze", help="Analyze the experiment").set_defaults(func=cmd_analyze)
+    from .campaign import report as campaign_report
+    case = sub.add_parser("campaign", help="Analyze the randomized Hillstrom release")
+    case.add_argument("raw")
+    case.set_defaults(func=lambda args: campaign_report(args.raw))
     pr = sub.add_parser("report", help="Build the HTML report")
     pr.add_argument("--open", action="store_true")
     pr.set_defaults(func=cmd_report)

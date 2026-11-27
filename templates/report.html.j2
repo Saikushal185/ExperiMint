@@ -9,7 +9,7 @@
   header { background:#0f172a; color:#fff; padding:26px 36px; }
   header h1 { margin:0 0 6px; font-size:23px; }
   main { max-width:1080px; margin:0 auto; padding:24px 20px 60px; }
-  section { background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:20px 24px; margin:18px 0; }
+  section { overflow-x:auto; background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:20px 24px; margin:18px 0; }
   h2 { font-size:18px; margin:0 0 14px; border-bottom:2px solid #2563eb; padding-bottom:6px; display:inline-block; }
   table { border-collapse:collapse; width:100%; font-size:13px; }
   th,td { text-align:left; padding:7px 10px; border-bottom:1px solid #eef0f3; }
@@ -27,13 +27,13 @@
 <body>
 <header>
   <h1>{{ title }}</h1>
-  <div style="color:#cbd5e1;font-size:13px">
+  {% if campaign %}<p>Hillstrom randomized email test · Two-week outcomes</p>{% else %}<div style="color:#cbd5e1;font-size:13px">
     metric: <strong>{{ summary.metric }}</strong> ({{ report.metric_type }}) ·
     control: <strong>{{ report.control_label }}</strong> · n={{ summary.n_total }} ·
     correction: {{ summary.correction }}
   </div>
-</header>
-<main>
+{% endif %}</header>
+<main>{% if campaign %}{% include "campaign.html.j2" %}{% else %}
 
   <section>
     <h2>Decision</h2>
@@ -97,6 +97,6 @@
   </section>
   {% endif %}
 
-</main>
+{% endif %}</main>
 </body>
 </html>
