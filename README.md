@@ -4,6 +4,10 @@
 
 **Acceptance test** Reproduce the two-week estimate and answer when the campaign loses money. At the point estimate with $20 margin, all-in incremental spend above **$0.0991 per targeted customer** loses money.
 
+[Watch the 21-second demo — See how margin changes campaign break-even spend](reports/demo.mp4)
+
+Music excerpt from “Happy Beats / Business Moves, Vol. 1” by [Sascha Ende](https://ende.app/), trimmed and mixed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ![Campaign decision and sensitivity](reports/desktop.png)
 
 ## Reproduce the campaign report
